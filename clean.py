@@ -27,3 +27,10 @@ def add_log(step, before, after, affected, reason):
 n = len(orders)
 orders = orders.drop_duplicates()
 add_log("unikallıq: sifariş dublikatı", n, len(orders), n - len(orders), "eyni sətir iki dəfə yazılıb")
+
+
+# 2. Ardıcıllıq: status yazılışı
+n = len(orders)
+changed = (orders["status"] != orders["status"].str.lower()).sum()
+orders["status"] = orders["status"].str.lower()
+add_log("ardıcıllıq: status", n, len(orders), changed, "Completed -> completed")
