@@ -62,3 +62,17 @@ dirty_cust = cust.copy()  # dublikatın təsirini ölçmək üçün
 n = len(cust)
 cust = cust.drop_duplicates(subset="customer_id").copy()
 add_log("unikallıq: müştəri dublikatı", n, len(cust), n - len(cust), "customer_id unikal olmalıdır")
+
+# 8. Ardıcıllıq: şəhər adları
+CITY_MAP = {
+    "bakı": "Bakı", "baku": "Bakı", "baki": "Bakı",
+    "gəncə": "Gəncə", "gence": "Gəncə", "ganja": "Gəncə",
+    "sumqayıt": "Sumqayıt", "sumgait": "Sumqayıt",
+    "lənkəran": "Lənkəran", "lankaran": "Lənkəran",
+}
+n = len(cust)
+new_city = cust["city"].str.strip().str.lower().map(CITY_MAP)
+assert new_city.notna().all(), "tanınmayan şəhər var"
+changed = (cust["city"] != new_city).sum()
+cust["city"] = new_city
+add_log("ardıcıllıq: şəhər", n, len(cust), changed, "11 yazılış -> 4 şəhər")
