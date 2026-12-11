@@ -56,3 +56,9 @@ add_log("vaxtında olma: gələcək tarix", n, len(orders), n - len(orders), "ta
 n = len(orders)
 orders = orders[orders["amount"] <= OUTLIER_LIMIT]
 add_log("dəqiqlik: outlier", n, len(orders), n - len(orders), f"məbləğ > {OUTLIER_LIMIT} AZN")
+
+# 7. Müştərilər: təkrarlanan customer_id
+dirty_cust = cust.copy()  # dublikatın təsirini ölçmək üçün
+n = len(cust)
+cust = cust.drop_duplicates(subset="customer_id").copy()
+add_log("unikallıq: müştəri dublikatı", n, len(cust), n - len(cust), "customer_id unikal olmalıdır")

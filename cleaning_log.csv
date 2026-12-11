@@ -5,3 +5,4 @@ tamlıq: boş məbləğ,61199,61005,194,"məbləğ N/A, gəlir hesablanmır"
 düzgünlük: mənfi məbləğ,61005,60708,297,satış məbləği müsbət olmalıdır
 vaxtında olma: gələcək tarix,60708,60593,115,tarix 2026-cı ildən sonradır
 dəqiqlik: outlier,60593,60468,125,məbləğ > 2000 AZN
+unikallıq: müştəri dublikatı,2219,2199,20,customer_id unikal olmalıdır
