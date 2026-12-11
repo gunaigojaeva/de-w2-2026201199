@@ -2,3 +2,4 @@ addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
 unikallıq: sifariş dublikatı,61577,61199,378,eyni sətir iki dəfə yazılıb
 ardıcıllıq: status,61199,61199,15409,Completed -> completed
 tamlıq: boş məbləğ,61199,61005,194,"məbləğ N/A, gəlir hesablanmır"
+düzgünlük: mənfi məbləğ,61005,60708,297,satış məbləği müsbət olmalıdır

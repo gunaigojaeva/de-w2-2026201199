@@ -40,3 +40,8 @@ n = len(orders)
 orders["amount"] = pd.to_numeric(orders["amount"], errors="coerce")
 orders = orders.dropna(subset=["amount"])
 add_log("tamlıq: boş məbləğ", n, len(orders), n - len(orders), "məbləğ N/A, gəlir hesablanmır")
+
+# 4. Düzgünlük: mənfi və sıfır məbləğ
+n = len(orders)
+orders = orders[orders["amount"] > 0]
+add_log("düzgünlük: mənfi məbləğ", n, len(orders), n - len(orders), "satış məbləği müsbət olmalıdır")
