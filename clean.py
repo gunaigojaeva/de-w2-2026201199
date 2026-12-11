@@ -21,3 +21,9 @@ def add_log(step, before, after, affected, reason):
         w.writerow(["addım", "əvvəl_sətir", "sonra_sətir", "təsir_edən_sətir", "səbəb"])
         w.writerows(log)
     print(f"{step}: {before} -> {after} (təsir: {affected})")
+
+
+# 1. Unikallıq: tam təkrarlanan sifarişlər
+n = len(orders)
+orders = orders.drop_duplicates()
+add_log("unikallıq: sifariş dublikatı", n, len(orders), n - len(orders), "eyni sətir iki dəfə yazılıb")
