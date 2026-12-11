@@ -7,3 +7,5 @@ vaxtında olma: gələcək tarix,60708,60593,115,tarix 2026-cı ildən sonradır
 dəqiqlik: outlier,60593,60468,125,məbləğ > 2000 AZN
 unikallıq: müştəri dublikatı,2219,2199,20,customer_id unikal olmalıdır
 ardıcıllıq: şəhər,2199,2199,1351,11 yazılış -> 4 şəhər
+ardıcıllıq: telefon,2199,2199,2199,vahid +994XXXXXXXXX formatı
+tamlıq: boş email,2199,2199,89,"saxlanıldı, analizdə istifadə olunmur"

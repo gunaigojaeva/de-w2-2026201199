@@ -76,3 +76,12 @@ assert new_city.notna().all(), "tanınmayan şəhər var"
 changed = (cust["city"] != new_city).sum()
 cust["city"] = new_city
 add_log("ardıcıllıq: şəhər", n, len(cust), changed, "11 yazılış -> 4 şəhər")
+
+# 9. Ardıcıllıq: telefon formatı, boş email saxlanılır
+n = len(cust)
+digits = cust["phone"].str.replace(r"\D", "", regex=True)
+new_phone = "+994" + digits.str.replace(r"^(994|0)", "", regex=True)
+changed = (cust["phone"] != new_phone).sum()
+cust["phone"] = new_phone
+add_log("ardıcıllıq: telefon", n, len(cust), changed, "vahid +994XXXXXXXXX formatı")
+add_log("tamlıq: boş email", n, len(cust), cust["email"].isna().sum(), "saxlanıldı, analizdə istifadə olunmur")
