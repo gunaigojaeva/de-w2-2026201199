@@ -1,0 +1,23 @@
+import csv
+import sys
+import pandas as pd
+
+SID = sys.argv[1] if len(sys.argv) > 1 else "2026201199"
+
+# Qaydalar (müdafiədə dəyişmək üçün bir yerdə)
+DATE_MAX = pd.Timestamp("2026-12-31")
+OUTLIER_LIMIT = 2000
+
+orders = pd.read_csv(f"orders_{SID}.csv")
+cust = pd.read_json(f"customers_{SID}.jsonl", lines=True)
+log = []
+
+
+def add_log(step, before, after, affected, reason):
+    """Addımı jurnala yazır və faylı yeniləyir."""
+    log.append([step, before, after, affected, reason])
+    with open("cleaning_log.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["addım", "əvvəl_sətir", "sonra_sətir", "təsir_edən_sətir", "səbəb"])
+        w.writerows(log)
+    print(f"{step}: {before} -> {after} (təsir: {affected})")
