@@ -45,3 +45,9 @@ add_log("tamlıq: boş məbləğ", n, len(orders), n - len(orders), "məbləğ N
 n = len(orders)
 orders = orders[orders["amount"] > 0]
 add_log("düzgünlük: mənfi məbləğ", n, len(orders), n - len(orders), "satış məbləği müsbət olmalıdır")
+
+# 5. Vaxtında olma: gələcək tarixli sifarişlər
+n = len(orders)
+orders = orders.assign(order_date=pd.to_datetime(orders["order_date"], format="%d.%m.%Y"))
+orders = orders[orders["order_date"] <= DATE_MAX]
+add_log("vaxtında olma: gələcək tarix", n, len(orders), n - len(orders), "tarix 2026-cı ildən sonradır")
